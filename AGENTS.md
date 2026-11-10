@@ -121,10 +121,11 @@ AI エージェントは、作業を始める前に次を行う。
 - 1つの PR には 1つの目的だけを入れる。大きくなりそうなら分ける
 - PR の説明には「何を変えたか」「どう確かめたか」「確かめていないこと」を書く（テンプレートあり）
 - 画面を変えたら、シミュレータのスクリーンショットを貼る
+- シミュレータは全プロジェクト共通の「Dev iPhone」を使う（無い Mac では手元の端末名に置き換える）。`~/Library/Application Support/DeviceMenu/device-lease` がある Mac では、使う前にこのフォルダで `"$HOME/Library/Application Support/DeviceMenu/device-lease" claim "Dev iPhone"`、終わったら `release "Dev iPhone"`。終了コード75（ほかの作業が使用中）なら待つかユーザーに聞く。新しいシミュレータは作らない
 - 出す前（レビューする側はマージ前）に、次が通ることを確かめる
   ```bash
   cd Packages/StarCore && swift test
-  xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+  xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=Dev iPhone' build
   ```
 - 衝突したら、作業ブランチに `develop` を取り込んで直す（`git merge develop`）
 
