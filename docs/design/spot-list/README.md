@@ -31,7 +31,7 @@ ImageIOで最大320pxへ縮小してから表示し、地面用4K画像の全展
 - 静的確認：上部選択画面のソース一致、各Swiftファイル300行以内、既存地点データの再利用。
 - Swift Testingを追加：全判定の2タブへの分配、件数、種類フィルター、距離未取得、スコア同点時の安定順。
 - WindowsにSwift/Xcodeがないため、テスト実行・iOSビルド・シミュレータ描画は未実施。
-- macOSで `cd Packages/StarCore && swift test`、`xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build` を実行する。
+- macOSで `cd Packages/StarCore && swift test`、`xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=Dev iPhone' build`（全プロジェクト共通の「Dev iPhone」。無い Mac では手元の端末名に置き換える） を実行する。
 - 実機で320/375/390pt、長い場所名、大きな文字、0件、現在地拒否、写真欠損、タブ移動、絞り込み解除、詳細遷移を確認する。
 - 既存Appファイル内の変更のため、Xcodeプロジェクトへの参照追加は不要。
 
