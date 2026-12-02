@@ -30,7 +30,7 @@
 静的確認：地図とタブの呼び出しを含むSpotResultsViewが不変、確定時の表示用ID追加のみ、既存の天体描画を変更していないこと。
 Windows環境にSwift/Xcodeがないため、ビルド・シミュレータ描画・実機操作は未確認。
 
-macOSで `swift test`（Packages/StarCore）、`xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=Dev iPhone' build`（全プロジェクト共通の「Dev iPhone」。無い Mac では手元の端末名に置き換える） を実行し、次を確認する。
+macOSで `swift test`（Packages/StarCore）、`device-lease claim-next` が返した端末名を `<端末名>` に入れ、`xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=<端末名>' build` を実行し、次を確認する。
 
 - 月→土星→恒星→星座の順に既存選択画面から確定し、名前・絵・観測対象が一致する。
 - 星座と同じ代表星の単独選択が別の絵になり、土星の環が切れない。
