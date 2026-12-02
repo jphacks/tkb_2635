@@ -36,7 +36,7 @@
 Windows環境にSwift・Xcode・iOSシミュレータがないため、ビルド・swift test・指操作・実際の描画速度は未確認。これらが完了するまでtask.mdは進行中とする。
 
 - `swift test --package-path Packages/StarCore`
-- `xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=Dev iPhone' build`（全プロジェクト共通の「Dev iPhone」。無い Mac では手元の端末名に置き換える）
+- `device-lease claim-next` が返した端末名を `<端末名>` に入れ、`xcodebuild -scheme StarSpot -destination 'platform=iOS Simulator,name=<端末名>' build` を行う
 - 左右スライド・矢印→中央タップ→確認→戻るで元の位置へ復帰。
 - 確定時だけ観測対象が変わり、地図・推薦一覧へ進む。
 - 選択画面・確認画面の両方で、月・土星・他の惑星・縦長と横長の星座に欠けがない。
